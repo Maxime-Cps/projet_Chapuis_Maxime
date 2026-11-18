@@ -28,9 +28,12 @@ export class AuthRedirect {
     return this.router.navigateByUrl(isInAppPath(target) ? target : LINKS.list);
   }
 
-  /** Opens the sign-up page while still signed in. Resolves to false when a guard kept the user on the page. */
+  /**
+   * Opens the sign-up page while still signed in. Resolves to false when a guard kept the user on the page.
+   * Resolves to true when the page fails to open (e.g. offline, chunk not downloaded): signing out must not depend on it.
+   */
   leaveForSignOut(): Promise<boolean> {
-    return this.router.navigateByUrl(LINKS.signUp, { info: SessionExit.SignOut });
+    return this.router.navigateByUrl(LINKS.signUp, { info: SessionExit.SignOut }).catch(() => true);
   }
 
   /** Opens the login page after the API rejected the session, carrying the current URL. */
