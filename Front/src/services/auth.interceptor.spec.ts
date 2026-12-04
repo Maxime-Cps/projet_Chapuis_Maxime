@@ -69,6 +69,42 @@ describe('authInterceptor', () => {
     backend.expectOne(UserApi.URL).flush(null, { status: HttpStatusCode.Unauthorized, statusText: 'Unauthorized' });
 
     expect(session.isSignedIn()).toBe(false);
-    expect(navigate).toHaveBeenCalledWith('/login');
+    expect(navigate).toHaveBeenCalledWith('/login', expect.anything());
+  });
+
+  it('should remember the current page when the API rejects the token', async () => {
+    signIn();
+    const router = TestBed.inject(Router);
+    vi.spyOn(router, 'url', 'get').mockReturnValue('/users');
+    const navigate = vi.spyOn(router, 'navigateByUrl');
+
+    http.get(UserApi.URL).subscribe({ error: () => undefined });
+    backend.expectOne(UserApi.URL).flush(null, { status: HttpStatusCode.Unauthorized, statusText: 'Unauthorized' });
+
+    expect(router.serializeUrl(router.parseUrl(String(navigate.mock.calls[0][0])))).toBe('/login?redirect=%2Fusers');
+  });
+
+  it('should open the login page once when several requests are rejected', async () => {
+    signIn();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
+    http.get(UserApi.URL).subscribe({ error: () => undefined });
+    http.get(UserApi.URL).subscribe({ error: () => undefined });
+    const [first, second] = backend.match(UserApi.URL);
+
+    first.flush(null, { status: HttpStatusCode.Unauthorized, statusText: 'Unauthorized' });
+    await navigate.mock.results[0].value;
+    second.flush(null, { status: HttpStatusCode.Unauthorized, statusText: 'Unauthorized' });
+
+    expect(navigate).toHaveBeenCalledTimes(1);
+  });
+
+  it('should keep a new session when a request sent with the old token is rejected', () => {
+    signIn();
+    http.get(UserApi.URL).subscribe({ error: () => undefined });
+    session.start({ user: { id: 2, firstName: 'Alan', lastName: 'Turing', email: 'alan@example.com' }, token: 'new-token' });
+
+    backend.expectOne(UserApi.URL).flush(null, { status: HttpStatusCode.Unauthorized, statusText: 'Unauthorized' });
+
+    expect(session.token()).toBe('new-token');
   });
 });
