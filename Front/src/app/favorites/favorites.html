@@ -1,0 +1,45 @@
+<main class="page">
+  <section class="panel">
+    <nav class="panel-links">
+      <a class="back" [routerLink]="links.list"
+        ><app-icon name="arrow-left" />Tous les signalements</a
+      >
+      <app-sign-out />
+    </nav>
+
+    <header class="panel-head">
+      <h1>Mes favoris</h1>
+      <p class="lead">Signalements épinglés sur ce navigateur.</p>
+    </header>
+
+    <p class="count" aria-live="polite">{{ favorites().length }} favori(s)</p>
+
+    <ul class="list">
+      @for (pollution of favorites(); track pollution.id) {
+        <li class="item">
+          <a class="item-link" [routerLink]="links.detail(pollution.id)">
+            <span class="tags">
+              <span class="type">{{ pollution.type.name }}</span>
+              <span class="level" [appHighlightPollution]="pollution.dangerLevel">
+                {{ pollution.dangerLevel | pollutionLevel }}
+              </span>
+            </span>
+            <span class="item-label">{{ pollution.label }}</span>
+            <span class="item-meta"
+              >{{ pollution.place }} · {{ pollution.date | date: 'dd/MM/yyyy' }}</span
+            >
+          </a>
+          <button [appFavoriteToggle]="pollution"></button>
+        </li>
+      } @empty {
+        <li id="favorites-empty" class="empty">Aucun favori enregistré.</li>
+      }
+    </ul>
+
+    @if (favorites().length > 0) {
+      <button id="clear-favorites" type="button" class="btn-danger" (click)="clear()">
+        Vider tous mes favoris
+      </button>
+    }
+  </section>
+</main>

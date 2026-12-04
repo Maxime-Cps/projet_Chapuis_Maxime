@@ -8,10 +8,11 @@ import { LINKS } from '../../constants/routes';
 import { USER_ERRORS } from '../../constants/messages';
 import { Icon } from '../icon/icon';
 import { SignOut } from '../sign-out/sign-out';
+import { FavoritesLink } from '../favorites-link/favorites-link';
 
 /** Registered users, loaded from the users API. */
 @Component({
-  imports: [RouterLink, Icon, SignOut],
+  imports: [RouterLink, Icon, SignOut, FavoritesLink],
   selector: 'app-user-list',
   styleUrl: './user-list.scss',
   templateUrl: './user-list.html',

@@ -8,6 +8,7 @@
   <section #panel class="panel" [style.view-transition-name]="transitionName">
     <nav class="panel-links">
       <a class="back" [routerLink]="links.list"><app-icon name="arrow-left" />Tous les signalements</a>
+      <app-favorites-link />
       <app-sign-out />
     </nav>
 
@@ -32,7 +33,10 @@
       }
 
       <header class="summary">
-        <span class="type">{{ pollution.type.name }}</span>
+        <div class="summary-top">
+          <span class="type">{{ pollution.type.name }}</span>
+          <button [appFavoriteToggle]="pollution"></button>
+        </div>
         <h1>{{ pollution.label }}</h1>
         <p class="prose">{{ pollution.description }}</p>
       </header>

@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { PollutionDeletion, UNDO_DELAY_MS } from '../../services/pollution-deletion';
+import { Notifier } from '../../services/notifier';
 
 /**
  * Notice of a deletion, with a button to undo it until it is sent.
- * The bar empties over the time left. Also reports a deletion that failed.
+ * The bar empties over the time left. Also reports a deletion that failed,
+ * and otherwise shows the {@link Notifier} notice.
  */
 @Component({
   selector: 'app-undo-toast',
@@ -21,6 +23,10 @@ import { PollutionDeletion, UNDO_DELAY_MS } from '../../services/pollution-delet
           <p class="error">{{ error }}</p>
           <button type="button" class="btn-secondary btn-compact" (click)="deletion.error.set(null)">Fermer</button>
         </div>
+      } @else if (notifier.message(); as message) {
+        <div class="toast">
+          <p>{{ message }}</p>
+        </div>
       }
     </div>
   `,
@@ -28,4 +34,5 @@ import { PollutionDeletion, UNDO_DELAY_MS } from '../../services/pollution-delet
 export class UndoToast {
   protected readonly deletion = inject(PollutionDeletion);
   protected readonly delayMs = UNDO_DELAY_MS;
+  protected readonly notifier = inject(Notifier);
 }

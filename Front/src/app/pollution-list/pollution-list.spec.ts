@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideStore } from '@ngxs/store';
 import { provideRouter, Router } from '@angular/router';
 import { of, Subject } from 'rxjs';
 import { PollutionList } from './pollution-list';
@@ -12,6 +13,7 @@ import { AuthSession } from '../../services/auth-session';
 import { FakeCityMap, provideFakeMapEngine } from '../../map/testing/fake-map-engine';
 import { PollutionDeletion } from '../../services/pollution-deletion';
 import { MapView } from '../../map/city-map';
+import { FavoritesState } from '../../states/favorites/favorites.state';
 
 describe('PollutionList', () => {
   const BASE: Omit<Pollution, 'id' | 'label' | 'type'> = {
@@ -45,6 +47,7 @@ describe('PollutionList', () => {
     await TestBed.configureTestingModule({
       imports: [PollutionList],
       providers: [
+        provideStore([FavoritesState]),
         provideRouter(routes),
         provideFakeMapEngine(maps),
         { provide: PollutionApi, useValue: api },

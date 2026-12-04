@@ -54,6 +54,14 @@
   }
 }
 
+// Badge du type à gauche, étoile des favoris à droite
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 // Bloc d'attente, à la forme du détail
 .skeleton-detail {
   display: flex;
