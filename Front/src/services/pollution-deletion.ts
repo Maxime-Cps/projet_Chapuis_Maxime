@@ -1,7 +1,9 @@
 import { DestroyRef, inject, Service, signal } from '@angular/core';
+import { Store } from '@ngxs/store';
 import { PollutionApi } from './pollution-api';
 import { Pollution } from '../interfaces/Pollution';
 import { POLLUTION_ERRORS } from '../constants/messages';
+import { RemoveFavorite } from '../states/favorites/favorites.actions';
 
 /** Time left to undo a deletion, in ms. */
 export const UNDO_DELAY_MS = 5000;
@@ -10,7 +12,7 @@ export const UNDO_DELAY_MS = 5000;
  * Deletes reports after a delay during which the deletion can be undone.
  * Reports pending or deleted are listed in `hiddenIds`, so pages leave them out.
  *
- *   schedule ──5 s──> API delete ──ok──> stays hidden
+ *   schedule ──5 s──> API delete ──ok──> stays hidden, leaves the favorites
  *      │                         └─fail─> shown again, `error` set
  *      └─ undo ─> shown again, nothing sent
  *
@@ -19,6 +21,7 @@ export const UNDO_DELAY_MS = 5000;
 @Service()
 export class PollutionDeletion {
   private readonly api = inject(PollutionApi);
+  private readonly store = inject(Store);
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   /** Report waiting to be deleted, null when none. */
@@ -66,6 +69,7 @@ export class PollutionDeletion {
     clearTimeout(this.timer);
     this.pending.set(null);
     this.api.delete(pollution.id).subscribe({
+      next: () => this.store.dispatch(new RemoveFavorite(pollution.id)),
       error: () => {
         this.show(pollution.id);
         this.error.set(POLLUTION_ERRORS.delete);

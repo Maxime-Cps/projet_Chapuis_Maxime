@@ -21,6 +21,7 @@ import {ID_PARAM, LINKS} from '../../constants/routes';
 import {POLLUTION_ERRORS} from '../../constants/messages';
 import {Icon} from '../icon/icon';
 import {SignOut} from '../sign-out/sign-out';
+import {FavoritesLink} from '../favorites-link/favorites-link';
 import {MAX_DANGER_LEVEL} from '../../utils/pollution-level';
 import {toBeacon} from '../pollution-map/beacon';
 import {ImageDrop} from '../image-drop/image-drop';
@@ -40,6 +41,7 @@ const SKELETON_FIELDS = 5;
     RouterLink,
     Icon,
     SignOut,
+    FavoritesLink,
     ImageDrop
   ],
   selector: 'app-pollution-form',

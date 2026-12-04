@@ -10,6 +10,8 @@ import { ID_PARAM, LINKS } from '../../constants/routes';
 import { POLLUTION_ERRORS } from '../../constants/messages';
 import { Icon } from '../icon/icon';
 import { SignOut } from '../sign-out/sign-out';
+import { FavoritesLink } from '../favorites-link/favorites-link';
+import { FavoriteToggle } from '../favorite-toggle/favorite-toggle';
 import { PollutionScene } from '../pollution-scene/pollution-scene';
 import { DangerGauge } from '../danger-gauge/danger-gauge';
 import { PollutionDeletion } from '../../services/pollution-deletion';
@@ -17,7 +19,17 @@ import { toGeoPosition } from '../../utils/geo';
 import { reportTransition } from '../../utils/view-transition';
 
 @Component({
-  imports: [DatePipe, RouterLink, MapBackdrop, Icon, SignOut, PollutionScene, DangerGauge],
+  imports: [
+    DatePipe,
+    RouterLink,
+    MapBackdrop,
+    Icon,
+    SignOut,
+    FavoritesLink,
+    FavoriteToggle,
+    PollutionScene,
+    DangerGauge,
+  ],
   selector: 'app-pollution-detail',
   styleUrl: './pollution-detail.scss',
   templateUrl: './pollution-detail.html',

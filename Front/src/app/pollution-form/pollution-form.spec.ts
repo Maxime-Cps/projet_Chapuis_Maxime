@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideStore } from '@ngxs/store';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -9,6 +10,7 @@ import { routes } from '../app.routes';
 import { SignUp } from '../sign-up/sign-up';
 import { AuthSession } from '../../services/auth-session';
 import { PinMode } from '../../map/city-map';
+import { FavoritesState } from '../../states/favorites/favorites.state';
 
 describe('PollutionForm', () => {
   let component: PollutionForm;
@@ -17,7 +19,12 @@ describe('PollutionForm', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PollutionForm],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter(routes)],
+      providers: [
+        provideStore([FavoritesState]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter(routes),
+      ],
     }).compileComponents();
 
     TestBed.inject(AuthSession).start({

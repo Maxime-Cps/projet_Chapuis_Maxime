@@ -167,6 +167,19 @@
   --tone: var(--error);
 }
 
+// Bouton étoile des favoris : contour discret, étoile ambre pleine une fois épinglé
+.favorite-btn {
+  --tone: var(--muted);
+}
+
+.favorite-btn[aria-pressed='true'] {
+  --tone: var(--accent);
+
+  svg {
+    fill: currentColor;
+  }
+}
+
 // Attente d'une réponse de l'API
 .loading {
   display: flex;

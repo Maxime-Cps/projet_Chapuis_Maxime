@@ -1,9 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
+import { provideStore, Store } from '@ngxs/store';
 import { PollutionDeletion, UNDO_DELAY_MS } from './pollution-deletion';
 import { PollutionApi } from './pollution-api';
 import { Pollution } from '../interfaces/Pollution';
 import { POLLUTION_TYPES } from '../interfaces/PollutionType';
+import { FavoritesState } from '../states/favorites/favorites.state';
+import { AddFavorite } from '../states/favorites/favorites.actions';
 
 describe('PollutionDeletion', () => {
   const POLLUTION: Pollution = {
@@ -25,7 +28,9 @@ describe('PollutionDeletion', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     api = { delete: vi.fn().mockReturnValue(of(undefined)) };
-    TestBed.configureTestingModule({ providers: [{ provide: PollutionApi, useValue: api }] });
+    TestBed.configureTestingModule({
+      providers: [provideStore([FavoritesState]), { provide: PollutionApi, useValue: api }],
+    });
     deletion = TestBed.inject(PollutionDeletion);
   });
 
@@ -42,6 +47,29 @@ describe('PollutionDeletion', () => {
     expect(api.delete).toHaveBeenCalledWith(POLLUTION.id);
     expect(deletion.pending()).toBeNull();
     expect(deletion.hiddenIds().has(POLLUTION.id)).toBe(true);
+  });
+
+  it('should unpin the report once deleted, not before', () => {
+    const store = TestBed.inject(Store);
+    const favoriteIds = () => store.selectSnapshot(FavoritesState.favoriteIds);
+    store.dispatch(new AddFavorite(POLLUTION));
+
+    deletion.schedule(POLLUTION);
+    expect(favoriteIds().has(POLLUTION.id)).toBe(true);
+
+    vi.advanceTimersByTime(UNDO_DELAY_MS);
+    expect(favoriteIds().has(POLLUTION.id)).toBe(false);
+  });
+
+  it('should keep the report pinned when the deletion fails', () => {
+    const store = TestBed.inject(Store);
+    store.dispatch(new AddFavorite(POLLUTION));
+    api.delete.mockReturnValue(throwError(() => new Error('down')));
+
+    deletion.schedule(POLLUTION);
+    deletion.commit();
+
+    expect(store.selectSnapshot(FavoritesState.favoriteIds).has(POLLUTION.id)).toBe(true);
   });
 
   it('should send nothing when undone', () => {

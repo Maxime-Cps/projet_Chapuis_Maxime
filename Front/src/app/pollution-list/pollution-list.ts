@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { finalize, map } from 'rxjs';
 import { PollutionApi } from '../../services/pollution-api';
 import { ListViewPreference } from '../../services/list-view-preference';
@@ -14,6 +15,8 @@ import { LINKS } from '../../constants/routes';
 import { POLLUTION_ERRORS } from '../../constants/messages';
 import { Icon } from '../icon/icon';
 import { SignOut } from '../sign-out/sign-out';
+import { FavoritesLink } from '../favorites-link/favorites-link';
+import { FavoriteToggle } from '../favorite-toggle/favorite-toggle';
 import { PollutionLevelPipe } from '../../pipes/pollution-level-pipe';
 import { HighlightPollutionDirective } from '../../directives/highlight-pollution-directive';
 import { PollutionMap } from '../pollution-map/pollution-map';
@@ -21,6 +24,7 @@ import { PollutionDeletion } from '../../services/pollution-deletion';
 import { DateRange, DateTimeline } from '../date-timeline/date-timeline';
 import { CountUp } from '../count-up/count-up';
 import { reportTransition } from '../../utils/view-transition';
+import { RefreshFavorites } from '../../states/favorites/favorites.actions';
 
 /** Rows drawn while the list loads. */
 const SKELETON_ROWS = 4;
@@ -32,6 +36,8 @@ const SKELETON_ROWS = 4;
     DatePipe,
     Icon,
     SignOut,
+    FavoritesLink,
+    FavoriteToggle,
     PollutionLevelPipe,
     HighlightPollutionDirective,
     PollutionMap,
@@ -48,6 +54,7 @@ export class PollutionList {
   private readonly viewPreference = inject(ListViewPreference);
   private readonly router = inject(Router);
   private readonly deletion = inject(PollutionDeletion);
+  private readonly store = inject(Store);
 
   readonly links = LINKS;
   readonly transitionName = reportTransition;
@@ -99,7 +106,10 @@ export class PollutionList {
 
   constructor() {
     this.api.getAll().pipe(finalize(() => this.loading.set(false))).subscribe({
-      next: (pollutions) => this.pollutions.set(pollutions),
+      next: (pollutions) => {
+        this.pollutions.set(pollutions);
+        this.store.dispatch(new RefreshFavorites(pollutions));
+      },
       error: () => this.error.set(POLLUTION_ERRORS.listLoad),
     });
   }

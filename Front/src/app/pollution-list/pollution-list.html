@@ -2,6 +2,7 @@
   <section class="panel">
     <nav class="panel-links">
       <a class="back" [routerLink]="links.users"><app-icon name="users" />Utilisateurs</a>
+      <app-favorites-link />
       <app-sign-out />
     </nav>
 
@@ -142,14 +143,17 @@
                 >{{ pollution.place }} · {{ pollution.date | date: 'dd/MM/yyyy' }}</span
               >
             </a>
-            <button
-              type="button"
-              class="icon-btn icon-btn-danger"
-              (click)="remove(pollution)"
-              [attr.aria-label]="'Supprimer ' + pollution.label"
-            >
-              <app-icon name="trash-2" />
-            </button>
+            <div class="item-actions">
+              <button [appFavoriteToggle]="pollution"></button>
+              <button
+                type="button"
+                class="icon-btn icon-btn-danger"
+                (click)="remove(pollution)"
+                [attr.aria-label]="'Supprimer ' + pollution.label"
+              >
+                <app-icon name="trash-2" />
+              </button>
+            </div>
           </li>
         } @empty {
           <li class="empty">Aucun signalement ne correspond.</li>

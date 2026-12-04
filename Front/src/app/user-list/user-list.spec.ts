@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideStore } from '@ngxs/store';
 import { provideRouter } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { UserList } from './user-list';
@@ -6,6 +7,7 @@ import { routes } from '../app.routes';
 import { UserApi } from '../../services/user-api';
 import { AuthSession } from '../../services/auth-session';
 import { User } from '../../interfaces/User';
+import { FavoritesState } from '../../states/favorites/favorites.state';
 
 describe('UserList', () => {
   const ADA: User = { id: 1, firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com' };
@@ -19,7 +21,11 @@ describe('UserList', () => {
 
     await TestBed.configureTestingModule({
       imports: [UserList],
-      providers: [provideRouter(routes), { provide: UserApi, useValue: api }],
+      providers: [
+        provideStore([FavoritesState]),
+        provideRouter(routes),
+        { provide: UserApi, useValue: api },
+      ],
     }).compileComponents();
 
     TestBed.inject(AuthSession).start({ user: ALAN, token: 'signed-token' });

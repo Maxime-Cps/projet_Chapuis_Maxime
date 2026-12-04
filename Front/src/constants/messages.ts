@@ -34,3 +34,13 @@ export const LOGIN_ERRORS = {
 
 /** Question asked before leaving a form with unsaved changes. */
 export const LEAVE_CONFIRMATION = 'Quitter sans enregistrer les modifications ?';
+
+/** Question asked before emptying the favorites. */
+export const CLEAR_FAVORITES_CONFIRMATION = 'Retirer tous les signalements de vos favoris ?';
+
+/** Notices shown after a change to the favorites. */
+export const FAVORITE_NOTICES = {
+  added: (label: string) => `« ${label} » ajouté aux favoris.`,
+  removed: (label: string) => `« ${label} » retiré des favoris.`,
+  cleared: 'Favoris vidés.',
+} as const;
