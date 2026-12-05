@@ -1,8 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideStore, Store } from '@ngxs/store';
-import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
-import { FAVORITES_STATE_TOKEN, FavoritesState } from './favorites.state';
-import { FavoritesStorage } from './favorites.storage';
+import { FavoritesState, withFavoritesStorage } from './favorites.state';
 import {
   AddFavorite,
   ClearFavorites,
@@ -125,14 +123,7 @@ describe('FavoritesState persistence', () => {
     localStorage.clear();
     sessionStorage.clear();
     TestBed.configureTestingModule({
-      providers: [
-        provideStore(
-          [FavoritesState],
-          withNgxsStoragePlugin({
-            keys: [{ key: FAVORITES_STATE_TOKEN, engine: FavoritesStorage }],
-          }),
-        ),
-      ],
+      providers: [provideStore([FavoritesState], withFavoritesStorage())],
     });
   });
 
@@ -178,6 +169,36 @@ describe('FavoritesState persistence', () => {
     TestBed.inject(Store).dispatch(new AddFavorite(FUMEE));
 
     signIn(ADA);
+    expect(favorites()).toEqual([PNEUS]);
+  });
+
+  it.each(['null', '{}', '{', '{"items":7}'])('should start empty when %s is stored', (stored) => {
+    localStorage.setItem('favorites.1', stored);
+    sessionStorage.setItem('auth.session', JSON.stringify({ user: ADA, token: 'signed-token' }));
+
+    expect(favorites()).toEqual([]);
+    expect(TestBed.inject(Store).selectSnapshot(FavoritesState.countFavorites)).toBe(0);
+  });
+
+  it('should reload the favorites changed in another tab', () => {
+    signIn(ADA);
+    TestBed.inject(Store).dispatch(new AddFavorite(PNEUS));
+
+    const otherTab = JSON.stringify({ items: [PNEUS, FUMEE] });
+    localStorage.setItem('favorites.1', otherTab);
+    window.dispatchEvent(new StorageEvent('storage', { key: 'favorites.1', newValue: otherTab }));
+
+    expect(favorites()).toEqual([PNEUS, FUMEE]);
+  });
+
+  it('should ignore the favorites of another user changed in another tab', () => {
+    signIn(ADA);
+    TestBed.inject(Store).dispatch(new AddFavorite(PNEUS));
+
+    const otherUser = JSON.stringify({ items: [FUMEE] });
+    localStorage.setItem('favorites.2', otherUser);
+    window.dispatchEvent(new StorageEvent('storage', { key: 'favorites.2', newValue: otherUser }));
+
     expect(favorites()).toEqual([PNEUS]);
   });
 });

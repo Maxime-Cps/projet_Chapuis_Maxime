@@ -29,6 +29,21 @@ export class FavoritesStorage implements StorageEngine {
     localStorage.setItem(userKey, value);
   }
 
+  /**
+   * Calls `onChange` when another tab changes `key` for the signed-in user, or clears localStorage.
+   * Returns a function that stops watching.
+   */
+  watch(key: string, onChange: () => void): () => void {
+    const listener = (event: StorageEvent) => {
+      if (event.key === null || event.key === this.userKey(key)) {
+        onChange();
+      }
+    };
+
+    window.addEventListener('storage', listener);
+    return () => window.removeEventListener('storage', listener);
+  }
+
   private userKey(key: string): string | null {
     const user = this.session.user();
     return user === null ? null : `${key}.${user.id}`;

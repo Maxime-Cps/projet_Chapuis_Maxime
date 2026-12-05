@@ -1,5 +1,6 @@
-import { effect, inject, Injectable, Injector, untracked } from '@angular/core';
+import { DestroyRef, effect, inject, Injectable, Injector, untracked } from '@angular/core';
 import { Action, NgxsOnInit, Selector, State, StateContext, StateToken } from '@ngxs/store';
+import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 import { Pollution } from '../../interfaces/Pollution';
 import { AuthSession } from '../../services/auth-session';
 import { FavoritesStorage } from './favorites.storage';
@@ -41,6 +42,7 @@ export class FavoritesState implements NgxsOnInit {
   private readonly session = inject(AuthSession);
   private readonly storage = inject(FavoritesStorage);
   private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
 
   @Selector()
   static favorites(state: FavoritesStateModel): Pollution[] {
@@ -58,8 +60,13 @@ export class FavoritesState implements NgxsOnInit {
     return new Set(state.items.map((item) => item.id));
   }
 
-  /** Reloads the stored favorites when another user signs in or the user signs out. */
+  /** Reloads the stored favorites when another user signs in, the user signs out, or another tab changes them. */
   ngxsOnInit(ctx: StateContext<FavoritesStateModel>) {
+    const stopWatching = this.storage.watch(FAVORITES_STATE_TOKEN.getName(), () =>
+      ctx.setState(this.readStored()),
+    );
+    this.destroyRef.onDestroy(stopWatching);
+
     let loadedFor = this.userId();
 
     effect(
@@ -123,16 +130,25 @@ export class FavoritesState implements NgxsOnInit {
   /** Favorites stored for the signed-in user, none when signed out or unreadable. */
   private readStored(): FavoritesStateModel {
     const stored = this.storage.getItem(FAVORITES_STATE_TOKEN.getName());
-    if (stored === null) {
-      return DEFAULTS;
-    }
+    return stored === null ? DEFAULTS : parseFavorites(stored);
+  }
+}
 
-    try {
-      const value: unknown = JSON.parse(stored);
-      return isModel(value) ? value : DEFAULTS;
-    } catch {
-      return DEFAULTS;
-    }
+/** Persists the favorites per user in localStorage. Malformed stored values load as no favorites. */
+export function withFavoritesStorage() {
+  return withNgxsStoragePlugin({
+    keys: [{ key: FAVORITES_STATE_TOKEN, engine: FavoritesStorage }],
+    deserialize: parseFavorites,
+  });
+}
+
+/** Stored favorites, or none when `stored` is not valid JSON of the expected shape (e.g. `null`, `{}`). */
+function parseFavorites(stored: string): FavoritesStateModel {
+  try {
+    const value: unknown = JSON.parse(stored);
+    return isModel(value) ? value : DEFAULTS;
+  } catch {
+    return DEFAULTS;
   }
 }
 
