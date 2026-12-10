@@ -50,13 +50,8 @@ const ICON_STROKE = 2;
   imports: [NgIcon],
   selector: 'app-icon',
   host: { 'aria-hidden': 'true' },
-  styles: `
-    :host {
-      display: inline-flex;
-      flex: 0 0 auto;
-    }
-  `,
-  template: `<ng-icon [svg]="svg()" [size]="size" [strokeWidth]="stroke" />`,
+  styleUrl: './icon.scss',
+  templateUrl: './icon.html',
 })
 export class Icon {
   readonly name = input.required<IconName>();

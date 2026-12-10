@@ -16,25 +16,7 @@ import { DEFAULT_CENTER, DEFAULT_ZOOM, MAP_UNAVAILABLE, STREET_ZOOM } from '../.
   selector: 'app-location-picker',
   host: { role: 'region', 'aria-label': "Carte du lieu de l'observation" },
   styleUrl: './location-picker.scss',
-  template: `
-    <div #surface class="surface"></div>
-
-    <!-- Moved into the map by MapLibre once placed -->
-    <div #pin class="pin" aria-hidden="true">
-      <span class="pin-label">
-        <span class="pin-place">{{ place() || placeholder }}</span>
-        @if (position(); as position) {
-          <span class="pin-coords">{{ position.latitude }} · {{ position.longitude }}</span>
-        }
-      </span>
-    </div>
-
-    @if (cityMap.unavailable()) {
-      <p class="notice">{{ unavailableText }}</p>
-    } @else if (!position()) {
-      <p class="notice">Cliquez sur la carte pour placer le repère.</p>
-    }
-  `,
+  templateUrl: './location-picker.html',
 })
 export class LocationPicker {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

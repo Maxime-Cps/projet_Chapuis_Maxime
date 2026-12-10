@@ -23,29 +23,7 @@ const ARC = 'M 10 60 A 50 50 0 0 1 110 60';
   selector: 'app-danger-gauge',
   host: { role: 'img', '[attr.aria-label]': 'label()' },
   styleUrl: './danger-gauge.scss',
-  template: `
-    <svg viewBox="0 0 120 68" aria-hidden="true">
-      <path class="track" [attr.d]="arc" pathLength="1" />
-      <path
-        class="fill"
-        [attr.d]="arc"
-        pathLength="1"
-        [style.stroke]="color()"
-        [style.stroke-dashoffset]="drawn() ? 1 - fraction() : 1"
-      />
-      @for (tick of ticks; track tick) {
-        <line class="tick" x1="60" y1="16" x2="60" y2="4" [attr.transform]="'rotate(' + (tick * 180 - 90) + ' 60 60)'" />
-      }
-    </svg>
-    <p class="reading">
-      @if (dangerLevel() === null) {
-        <span class="index">?</span>
-      } @else {
-        <app-count-up class="index" [value]="dangerLevel()!" />
-      }
-      <span class="level">{{ level() }}</span>
-    </p>
-  `,
+  templateUrl: './danger-gauge.html',
 })
 export class DangerGauge {
   readonly dangerLevel = input.required<number | null>();

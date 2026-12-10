@@ -24,7 +24,7 @@ import { Icon } from '../icon/icon';
     '[title]': 'label()',
     '(click)': 'toggle()',
   },
-  template: `<app-icon name="star" />`,
+  templateUrl: './favorite-toggle.html',
 })
 export class FavoriteToggle {
   private readonly store = inject(Store);

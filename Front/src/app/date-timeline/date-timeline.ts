@@ -34,46 +34,7 @@ export interface DateRange {
   imports: [DatePipe],
   selector: 'app-date-timeline',
   styleUrl: './date-timeline.scss',
-  template: `
-    @if (buckets().length > 1) {
-      <div class="chart">
-        <div class="bars" aria-hidden="true">
-          @for (bucket of buckets(); track bucket.from; let i = $index) {
-            <span
-              class="bar"
-              [class.in-range]="i >= start() && i <= end()"
-              [style.height.%]="barHeight(bucket)"
-            ></span>
-          }
-        </div>
-
-        <input
-          type="range"
-          min="0"
-          [max]="lastIndex()"
-          [value]="start()"
-          [class.raised]="startRaised()"
-          aria-label="Début de la période"
-          [attr.aria-valuetext]="buckets()[start()].from | date: 'dd/MM/yyyy'"
-          (input)="move(edges.Start, $event)"
-        />
-        <input
-          type="range"
-          min="0"
-          [max]="lastIndex()"
-          [value]="end()"
-          aria-label="Fin de la période"
-          [attr.aria-valuetext]="buckets()[end()].to | date: 'dd/MM/yyyy'"
-          (input)="move(edges.End, $event)"
-        />
-      </div>
-
-      <p class="period" aria-hidden="true">
-        <span>{{ buckets()[start()].from | date: 'dd/MM/yyyy' }}</span>
-        <span>{{ buckets()[end()].to | date: 'dd/MM/yyyy' }}</span>
-      </p>
-    }
-  `,
+  templateUrl: './date-timeline.html',
 })
 export class DateTimeline {
   /** Dates setting the span of the axis, e.g. of every report. */
