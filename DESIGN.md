@@ -56,6 +56,7 @@ Exception : les noms de rues et de lieux de la carte interactive sont en **Noto 
 - **Aucune pilule.**
 - **Grille de 4 px** : marges, retraits et écarts sont des multiples de `0.25rem`.
 - **Résultats** : deux affichages, liste (lignes séparées par un filet) et cartes (grille, image 16/9 en haut, bordure, `--radius`). Sans image, la carte affiche « Aucune image ». La bascule est une paire de boutons-icônes (`list`, `layout-grid`), le bouton actif est teinté d'ambre.
+- **Favoris** : étoile (`star`) en bouton-icône, à droite de chaque ligne de la liste, de la page Favoris et du badge de type du détail. Contour `--muted`, pleine et `--accent` une fois épinglée. Lien « Favoris » dans la barre de liens de chaque page, avec un badge chiffré en JetBrains Mono : bordure `--border` à zéro, fond `--accent` ensuite. La page `/favoris` reprend la mise en page de la page Utilisateurs.
 - **Boutons** : un style principal (`.btn-primary`, fond ambre) et un secondaire (`.btn-secondary`, bordure). `.btn-danger` est la variante rouge du secondaire. Un seul bouton principal par écran.
 
 ## Carte
@@ -98,6 +99,7 @@ Toutes sont coupées sous `prefers-reduced-motion: reduce` (le repère 3D est al
 ## Retours
 
 - **Suppression** : sans confirmation. Le signalement disparaît, une notification propose « Annuler » pendant 5 s, puis la suppression part. Un échec le fait réapparaître avec un message.
+- **Favoris** : ajout et retrait sans confirmation, une notification de 3 s le confirme. « Vider tous mes favoris » demande une confirmation (pas d'annulation possible). Les favoris restent dans le navigateur (localStorage), séparés par compte, sans les images. Ils sont mis à jour depuis l'API à l'ouverture de la liste ou de la page Favoris, et disparaissent une fois le signalement supprimé.
 - **Chargement** : squelette à la forme du contenu attendu, annoncé par un texte masqué.
 - **Image** : zone de dépôt (glisser-déposer ou choix de fichier, bordure pointillée, ambre au survol) ou adresse collée. Le fichier est réduit à 960 px, en JPEG.
 - **Dates de la liste** : histogramme des signalements sous les filtres, deux curseurs pour la période ; barres de la période en `--accent`, les autres en `--border`.

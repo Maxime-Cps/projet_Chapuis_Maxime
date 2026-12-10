@@ -7,11 +7,7 @@ import { Icon } from '../icon/icon';
 @Component({
   imports: [Icon],
   selector: 'app-sign-out',
-  template: `
-    <button type="button" class="btn-secondary btn-compact" (click)="signOut()">
-      <app-icon name="log-out" />Se déconnecter
-    </button>
-  `,
+  templateUrl: './sign-out.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignOut {

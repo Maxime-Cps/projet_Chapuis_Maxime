@@ -15,44 +15,7 @@ import { IMAGE_ERRORS } from '../../constants/messages';
   selector: 'app-image-drop',
   styleUrl: './image-drop.scss',
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ImageDrop), multi: true }],
-  template: `
-    @if (value()) {
-      <div class="preview">
-        <img class="photo" [src]="value()" alt="Aperçu de l'image choisie" />
-        <button type="button" class="icon-btn icon-btn-danger" aria-label="Retirer l'image" title="Retirer l'image" [disabled]="disabled()" (click)="set('')">
-          <app-icon name="x" />
-        </button>
-      </div>
-    } @else {
-      <label
-        class="dropzone"
-        [class.is-over]="dragOver()"
-        (dragenter)="onDrag($event)"
-        (dragover)="onDrag($event)"
-        (dragleave)="dragOver.set(false)"
-        (drop)="onDrop($event)"
-      >
-        <app-icon name="upload" />
-        <span>Déposez une image ou <span class="pick">choisissez un fichier</span></span>
-        <input class="visually-hidden" type="file" accept="image/*" [disabled]="disabled()" (change)="onPick($event)" />
-      </label>
-      <input
-        type="url"
-        placeholder="ou collez une adresse https://"
-        aria-label="Adresse de l'image"
-        [disabled]="disabled()"
-        (change)="set($any($event.target).value.trim())"
-        (blur)="touched()"
-      />
-    }
-
-    @if (reading()) {
-      <small class="hint" role="status">Préparation de l'image…</small>
-    }
-    @if (error(); as error) {
-      <small class="hint error" role="alert">{{ error }}</small>
-    }
-  `,
+  templateUrl: './image-drop.html',
 })
 export class ImageDrop implements ControlValueAccessor {
   protected readonly value = signal('');

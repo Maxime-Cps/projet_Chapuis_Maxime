@@ -1,0 +1,17 @@
+<div #surface class="surface"></div>
+
+<!-- Moved into the map by MapLibre once placed -->
+<div #pin class="pin" aria-hidden="true">
+  <span class="pin-label">
+    <span class="pin-place">{{ place() || placeholder }}</span>
+    @if (position(); as position) {
+      <span class="pin-coords">{{ position.latitude }} · {{ position.longitude }}</span>
+    }
+  </span>
+</div>
+
+@if (cityMap.unavailable()) {
+  <p class="notice">{{ unavailableText }}</p>
+} @else if (!position()) {
+  <p class="notice">Cliquez sur la carte pour placer le repère.</p>
+}

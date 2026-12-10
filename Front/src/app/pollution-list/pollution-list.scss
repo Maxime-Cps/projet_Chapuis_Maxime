@@ -124,6 +124,10 @@ $wide: 64rem;
   border-bottom: 1px solid var(--border);
 }
 
+.item-actions {
+  display: flex;
+}
+
 .item-link {
   display: flex;
   flex: 1;
@@ -199,15 +203,12 @@ $wide: 64rem;
     margin-top: 0.75rem;
   }
 
-  .icon-btn {
+  .item-actions {
     position: absolute;
     top: 0.5rem;
     right: 0.5rem;
     background: var(--panel);
-
-    &:hover {
-      background: color-mix(in srgb, var(--tone) 12%, var(--panel));
-    }
+    border-radius: var(--radius);
   }
 
   .empty {

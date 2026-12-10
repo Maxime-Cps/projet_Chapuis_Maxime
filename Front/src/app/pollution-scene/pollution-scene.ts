@@ -19,12 +19,7 @@ import { MapBackdrop } from '../map-backdrop/map-backdrop';
   selector: 'app-pollution-scene',
   host: { role: 'region', '[attr.aria-label]': 'label()' },
   styleUrl: './pollution-scene.scss',
-  template: `
-    <div #surface class="surface"></div>
-    @if (cityMap.unavailable()) {
-      <app-map-backdrop />
-    }
-  `,
+  templateUrl: './pollution-scene.html',
 })
 export class PollutionScene {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

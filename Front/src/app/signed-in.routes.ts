@@ -35,4 +35,9 @@ export const SIGNED_IN_ROUTES: Routes = [
     loadComponent: () => import('./user-list/user-list').then((m) => m.UserList),
     title: PAGE_TITLES.users,
   },
+  {
+    path: ROUTE_PATHS.favorites,
+    loadComponent: () => import('./favorites/favorites').then((m) => m.Favorites),
+    title: PAGE_TITLES.favorites,
+  },
 ];

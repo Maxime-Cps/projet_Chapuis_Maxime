@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideStore } from '@ngxs/store';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
@@ -6,6 +7,7 @@ import { PollutionDetail } from './pollution-detail';
 import { PollutionApi } from '../../services/pollution-api';
 import { Pollution } from '../../interfaces/Pollution';
 import { POLLUTION_TYPES } from '../../interfaces/PollutionType';
+import { FavoritesState } from '../../states/favorites/favorites.state';
 
 describe('PollutionDetail', () => {
   const POLLUTION: Pollution = {
@@ -27,6 +29,7 @@ describe('PollutionDetail', () => {
     await TestBed.configureTestingModule({
       imports: [PollutionDetail],
       providers: [
+        provideStore([FavoritesState]),
         provideRouter([]),
         { provide: PollutionApi, useValue: api },
         {

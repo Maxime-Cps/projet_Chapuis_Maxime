@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideStore } from '@ngxs/store';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -6,6 +7,7 @@ import { App } from './app';
 import { routes } from './app.routes';
 import { AuthSession } from '../services/auth-session';
 import { User } from '../interfaces/User';
+import { FavoritesState } from '../states/favorites/favorites.state';
 
 describe('App', () => {
   const USER: User = { id: 1, firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com' };
@@ -15,6 +17,7 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
+        provideStore([FavoritesState]),
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter(routes),
@@ -61,6 +64,15 @@ describe('App', () => {
     await router.navigateByUrl('/pollutions/abc');
 
     expect(router.url).toBe('/pollutions');
+  });
+
+  it('should open the favorites page at /favoris', async () => {
+    TestBed.inject(AuthSession).start({ user: USER, token: 'signed-token' });
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/favoris');
+
+    expect(router.url).toBe('/favoris');
   });
 
   it('should keep a signed-in user away from the login page', async () => {

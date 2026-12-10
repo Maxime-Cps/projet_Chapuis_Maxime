@@ -13,7 +13,7 @@ const COUNT_MS = 600;
 @Component({
   selector: 'app-count-up',
   host: { 'aria-hidden': 'true' },
-  template: `{{ shown() }}`,
+  templateUrl: './count-up.html',
 })
 export class CountUp {
   readonly value = input.required<number>();

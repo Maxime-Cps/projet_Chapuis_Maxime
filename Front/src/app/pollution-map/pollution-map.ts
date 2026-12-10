@@ -17,35 +17,7 @@ import { Icon } from '../icon/icon';
   selector: 'app-pollution-map',
   host: { role: 'region', 'aria-label': 'Carte des signalements' },
   styleUrl: './pollution-map.scss',
-  template: `
-    <div #surface class="surface"></div>
-    @if (cityMap.unavailable()) {
-      <p class="notice">{{ unavailableText }}</p>
-    } @else {
-      <div class="view-switch" role="group" aria-label="Affichage de la carte">
-        <button
-          type="button"
-          class="icon-btn"
-          aria-label="Repères"
-          title="Repères"
-          [attr.aria-pressed]="view() === views.Points"
-          (click)="view.set(views.Points)"
-        >
-          <app-icon name="map-pin" />
-        </button>
-        <button
-          type="button"
-          class="icon-btn"
-          aria-label="Carte de chaleur"
-          title="Carte de chaleur"
-          [attr.aria-pressed]="view() === views.Heat"
-          (click)="view.set(views.Heat)"
-        >
-          <app-icon name="flame" />
-        </button>
-      </div>
-    }
-  `,
+  templateUrl: './pollution-map.html',
 })
 export class PollutionMap {
   private readonly surface = viewChild.required<ElementRef<HTMLElement>>('surface');
