@@ -1,0 +1,6 @@
+<a id="favorites-link" class="back" [routerLink]="links.favorites">
+  <app-icon name="star" />Favoris
+  <span class="badge" [class.has-favorites]="count() > 0">
+    {{ count() }}<span class="visually-hidden"> enregistré(s)</span>
+  </span>
+</a>

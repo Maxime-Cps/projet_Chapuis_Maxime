@@ -9,34 +9,8 @@ import { Icon } from '../icon/icon';
 @Component({
   imports: [RouterLink, Icon],
   selector: 'app-favorites-link',
-  styles: `
-    .badge {
-      min-width: 1.5rem;
-      margin-left: 0.25rem;
-      padding: 0 0.25rem;
-      font-family: var(--font-mono);
-      font-size: var(--text-caption);
-      line-height: 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    .badge.has-favorites {
-      color: var(--on-accent);
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-  `,
-  template: `
-    <a id="favorites-link" class="back" [routerLink]="links.favorites">
-      <app-icon name="star" />Favoris
-      <span class="badge" [class.has-favorites]="count() > 0">
-        {{ count() }}<span class="visually-hidden"> enregistré(s)</span>
-      </span>
-    </a>
-  `,
+  styleUrl: './favorites-link.scss',
+  templateUrl: './favorites-link.html',
 })
 export class FavoritesLink {
   readonly links = LINKS;

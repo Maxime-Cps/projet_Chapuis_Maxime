@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Store } from '@ngxs/store';
@@ -33,7 +33,8 @@ import { HighlightPollutionDirective } from '../../directives/highlight-pollutio
   styleUrl: './favorites.scss',
   templateUrl: './favorites.html',
 })
-export class Favorites {
+export class Favorites implements OnInit {
+  private readonly api = inject(PollutionApi);
   private readonly store = inject(Store);
   private readonly deletion = inject(PollutionDeletion);
   private readonly notifier = inject(Notifier);
@@ -47,13 +48,11 @@ export class Favorites {
     return this.pinned().filter((p) => !hidden.has(p.id));
   });
 
-  constructor() {
-    inject(PollutionApi)
-      .getAll()
-      .subscribe({
-        next: (pollutions) => this.store.dispatch(new RefreshFavorites(pollutions)),
-        error: () => undefined,
-      });
+  ngOnInit() {
+    this.api.getAll().subscribe({
+      next: (pollutions) => this.store.dispatch(new RefreshFavorites(pollutions)),
+      error: () => undefined,
+    });
   }
 
   clear() {
